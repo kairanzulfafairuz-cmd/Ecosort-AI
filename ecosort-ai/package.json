@@ -1,16 +1,19 @@
 {
-  "name": "ui&ux_web_pemilahansampah",
+  "name": "ecosort-ai",
   "private": true,
+  "type": "module",
   "scripts": {
-    "typecheck": "bun check"
+    "chat": "bun run src/chat.ts",
+    "eval": "bun run src/eval.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "latest"
   },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0"
   }
 }

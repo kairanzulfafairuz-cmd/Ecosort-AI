@@ -1,4 +1,10 @@
 {
+  "type": "module",
+  "scripts": {
+    "chat": "bun run src/chat.ts",
+    "eval": "bun run src/eval.ts",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@google/genai": "^3.9.0"
   },
