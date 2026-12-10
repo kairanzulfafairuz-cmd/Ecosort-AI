@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tanya EcoSort cara memilah dan mengelola sampah dengan benar."
+    />
+    <meta name="theme-color" content="#155c35" />
+    <title>EcoSort AI — Pilah sampah dengan benar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#welcome" aria-label="EcoSort AI, halaman awal">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M25.2 6.8c-8.8-.2-15.5 2.4-16.8 8.3-1 4.5 2.5 7.7 6.7 6.5 6.6-1.9 8.3-9.2 10.1-14.8Z" fill="currentColor"/>
+              <path d="M7.1 26c2.6-5.7 6.7-9.7 12.5-12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>EcoSort <span class="brand-ai">AI</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <a class="nav-link active" href="#beranda">Chat</a>
+          <a class="nav-link" href="#panduan">Panduan pilah</a>
+          <a class="nav-link" href="#tentang">Tentang</a>
+        </nav>
+        <a class="header-start" href="#beranda">Mulai pilah <span aria-hidden="true">→</span></a>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="welcome-screen" id="welcome" aria-labelledby="intro-title">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> TEMAN PILAH SAMPAHMU</div>
+          <h1 id="intro-title">Sampah ini masuk <span>tong yang mana?</span></h1>
+          <p class="intro-copy">
+            Bingung memilah sampah? Ceritakan atau tunjukkan fotonya. EcoSort
+            membantumu mengenali jenisnya dan memilih langkah yang tepat.
+          </p>
+          <div class="welcome-actions">
+            <a class="button button-primary welcome-button" href="#beranda">
+              Mulai pilah sekarang <span aria-hidden="true">→</span>
+            </a>
+            <span class="welcome-caption"><span aria-hidden="true">✦</span> Langkah kecil untuk bumi yang lebih bersih.</span>
+          </div>
+          <div class="welcome-visual" aria-hidden="true">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="visual-leaf">
+              <svg viewBox="0 0 120 120" fill="none"><path d="M99 19C63 18 35 29 30 55c-4 19 11 32 28 27 27-8 34-39 41-63Z" fill="currentColor"/><path d="M20 101c11-24 28-42 53-54" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="visual-chip chip-organic"><span></span> Organik <b>Hijau</b></div>
+            <div class="visual-chip chip-hazardous"><span></span> B3 <b>Merah</b></div>
+            <div class="visual-chip chip-inorganic"><span></span> Anorganik <b>Kuning</b></div>
+          </div>
+        </section>
+
+        <div class="workspace-screen" id="beranda" hidden>
+          <section class="workspace-main" aria-labelledby="workspace-title">
+            <div class="workspace-intro">
+              <a class="back-link" href="#welcome"><span aria-hidden="true">←</span> Halaman awal</a>
+              <p class="section-kicker">MULAI DARI SINI</p>
+              <h1 id="workspace-title">Yuk, pilah sampahmu.</h1>
+              <p>Tulis nama sampah atau kirim foto untuk mulai memilah.</p>
+            </div>
+
+            <section class="chat-card" aria-label="Chat dengan EcoSort">
+              <div class="chat-heading">
+                <div class="assistant-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M25.2 6.8c-8.8-.2-15.5 2.4-16.8 8.3-1 4.5 2.5 7.7 6.7 6.5 6.6-1.9 8.3-9.2 10.1-14.8Z" fill="currentColor"/><path d="M7.1 26c2.6-5.7 6.7-9.7 12.5-12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="chat-title">
+                  <h2>Tanya EcoSort</h2>
+                  <span><i class="status-dot"></i> Siap membantu</span>
+                </div>
+                <button class="chat-menu-button" type="button" data-clear-chat aria-label="Mulai percakapan baru" title="Mulai percakapan baru">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+              </div>
+
+              <div
+                class="chat-messages"
+                id="chat-messages"
+                role="log"
+                aria-label="Percakapan dengan EcoSort"
+                aria-live="polite"
+                aria-relevant="additions text"
+              >
+                <div class="message-row assistant-row">
+                  <div class="message-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M19 5c-6.7-.2-11.7 1.8-12.7 6.3-.8 3.4 1.9 5.8 5.1 4.9C16.4 14.8 17.7 9.3 19 5Z" fill="currentColor"/><path d="M5.2 19.5c2-4.3 5.1-7.3 9.5-9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="message-content">
+                    <div class="message-bubble assistant-bubble">
+                      Halo! 👋 Aku EcoSort. Sampah apa yang ingin kamu pilah hari ini?
+                    </div>
+                    <span class="message-time">Baru saja</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="suggestions" aria-label="Contoh pertanyaan">
+                <span class="suggestions-label">Coba tanyakan</span>
+                <button class="suggestion-chip" type="button" data-suggestion="Botol plastik bekas">Botol plastik</button>
+                <button class="suggestion-chip" type="button" data-suggestion="Sisa makanan">Sisa makanan</button>
+                <button class="suggestion-chip" type="button" data-suggestion="Baterai bekas">Baterai bekas</button>
+              </div>
+
+              <div class="chat-upload-zone" id="drop-zone">
+                <div class="upload-zone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+                </div>
+                <div class="upload-zone-copy">
+                  <strong>Kirim foto sampah</strong>
+                  <span>Ambil langsung atau pilih dari perangkatmu.</span>
+                </div>
+                <div class="upload-zone-actions">
+                  <button class="button button-primary" id="camera-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+                    Ambil foto
+                  </button>
+                  <button class="button button-secondary" id="file-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Z"/><path d="M13 3v7h7"/></svg>
+                    Pilih file
+                  </button>
+                </div>
+                <input id="camera-input" class="visually-hidden" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" capture="environment" />
+                <input id="file-input" class="visually-hidden" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <span class="upload-hint">JPG, PNG, atau WEBP · Maks. 10 MB</span>
+              </div>
+
+              <div class="attachment-preview" id="attachment-preview" role="status" aria-live="polite" aria-atomic="true" hidden>
+                <img id="preview-image" alt="Pratinjau foto sampah yang akan dikirim" />
+                <div class="preview-info">
+                  <strong id="preview-name"></strong>
+                  <span id="preview-status">Foto siap. Tekan tombol Kirim untuk mengirim.</span>
+                </div>
+                <button class="remove-attachment" id="remove-attachment" type="button" aria-label="Hapus foto">×</button>
+              </div>
+
+              <form class="chat-composer" id="chat-form">
+                <div class="composer-input-wrap">
+                  <input id="chat-input" type="text" placeholder="Tulis nama sampah yang ingin dipilah..." autocomplete="off" aria-label="Tulis pertanyaan atau nama sampah" />
+                  <button class="composer-attach" id="inline-file-button" type="button" aria-label="Lampirkan foto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.5 19a5 5 0 0 1-7.1-7.1l8.1-8.1a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a2 2 0 0 1-2.8-2.8l7.4-7.4"/></svg>
+                  </button>
+                </div>
+                <button class="send-button" type="submit" aria-label="Kirim pesan">
+                  <span>Kirim</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Zm0 0-10.8 10.8"/></svg>
+                </button>
+              </form>
+              <p class="demo-note">Tampilan demo · Respons AI akan terhubung di tahap backend</p>
+            </section>
+          </section>
+
+      <section class="sorting-guide" id="panduan" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">KENALI JENISNYA</p>
+            <h2 id="guide-title">Panduan warna pilah</h2>
+          </div>
+          <span class="guide-caption">Pilah dengan tepat, bumi lebih sehat.</span>
+        </div>
+        <div class="category-grid">
+          <article class="category-card organic">
+            <span class="category-icon" aria-hidden="true">♧</span>
+            <div><h3>Organik</h3><p>Sisa makanan &amp; daun</p><p class="category-action">Bisa diolah jadi kompos.</p></div>
+            <span class="category-bin">Hijau</span>
+          </article>
+          <article class="category-card inorganic">
+            <span class="category-icon" aria-hidden="true">♻</span>
+            <div><h3>Anorganik</h3><p>Plastik, kaleng &amp; kaca</p><p class="category-action">Bilas jika perlu, lalu pilah sesuai bahan.</p></div>
+            <span class="category-bin">Kuning</span>
+          </article>
+          <article class="category-card hazardous">
+            <span class="category-icon" aria-hidden="true">!</span>
+            <div><h3>B3</h3><p>Baterai &amp; bahan berbahaya</p><p class="category-action">Jangan campur. Serahkan ke titik B3.</p></div>
+            <span class="category-bin">Merah</span>
+          </article>
+        </div>
+        <p class="guide-note">Warna tempat sampah dapat berbeda di tiap daerah. Ikuti panduan pemilahan setempat.</p>
+      </section>
+
+      <section class="about-section" id="tentang" aria-labelledby="about-title">
+        <div class="about-copy">
+          <p class="section-kicker">TENTANG ECOSORT</p>
+          <h2 id="about-title">Memilah sampah jadi lebih mudah.</h2>
+          <p>
+            EcoSort adalah teman digital untuk membantu kamu mengenali jenis
+            sampah dan mengambil langkah yang tepat sebelum membuangnya.
+          </p>
+          <p class="about-note">
+            Saran di halaman ini adalah panduan awal. Ikuti aturan pemilahan
+            yang berlaku di lingkunganmu.
+          </p>
+        </div>
+        <div class="about-steps" aria-label="Cara menggunakan EcoSort">
+          <article class="about-step">
+            <span class="step-number">01</span>
+            <div><h3>Ceritakan sampahmu</h3><p>Ketik nama sampah atau kirim foto.</p></div>
+          </article>
+          <article class="about-step">
+            <span class="step-number">02</span>
+            <div><h3>Kenali jenisnya</h3><p>Lihat kategori dan warna pilahannya.</p></div>
+          </article>
+          <article class="about-step">
+            <span class="step-number">03</span>
+            <div><h3>Pilah dengan benar</h3><p>Ikuti saran untuk mengelolanya.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="#welcome"><span class="brand-mark" aria-hidden="true">✦</span> EcoSort <span class="brand-ai">AI</span></a>
+        <p>Mulai pilah hari ini, untuk masa depan yang lebih hijau.</p>
+        <span class="footer-leaf">Dibuat dengan peduli pada bumi ♡</span>
+      </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
