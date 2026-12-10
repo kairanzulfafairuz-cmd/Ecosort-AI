@@ -3,6 +3,8 @@
   "scripts": {
     "chat": "bun run src/chat.ts",
     "eval": "bun run src/eval.ts",
+    "dev": "bun --watch src/server.ts",
+    "start": "bun run src/server.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

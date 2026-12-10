@@ -2,7 +2,11 @@ import { GoogleGenAI } from "@google/genai";
 
 export type Category = "organic" | "inorganic" | "hazardous" | "unknown";
 export type EcoSortResult = { category: Category; answer: string };
-export type EcoSortInput = { text?: string; imagePath?: string };
+export type EcoSortInput = {
+  text?: string;
+  imagePath?: string; // dipakai dari terminal
+  image?: { mimeType: string; data: string }; // dipakai dari server (base64)
+};
 
 // SDK resmi Google: tidak perlu baseURL, cukup API key.
 const MODEL = process.env.LLM_MODEL ?? "gemini-3.8-flash";
@@ -80,10 +84,13 @@ function parseResult(raw: string): EcoSortResult {
 export async function classify(input: EcoSortInput): Promise<EcoSortResult> {
   const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
 
-  if (input.imagePath) {
+  if (input.image) {
+    parts.push({ inlineData: input.image });
+  } else if (input.imagePath) {
     parts.push({ inlineData: await loadImage(input.imagePath) });
   }
   parts.push({ text: input.text?.trim() || "Tolong pilah sampah pada foto ini." });
+  console.log("parts:", parts.length, "| awal data gambar:", input.image?.data.slice(0, 8));
 
   const response = await ai.models.generateContent({
     model: MODEL,

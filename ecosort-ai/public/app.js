@@ -216,11 +216,26 @@ function selectImage(file) {
   attachmentPreview.hidden = false;
 }
 
+async function askBackend(message, file) {
+  const formData = new FormData();
+  formData.append("message", message);
+  if (file) formData.append("image", file);
+
+  let response;
+  try {
+    response = await fetch("/api/chat", { method: "POST", body: formData });
+  } catch {
+    throw new Error("Tidak bisa terhubung ke server. Pastikan server EcoSort sedang berjalan.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Terjadi kesalahan. Coba lagi.");
+  return data;
+}
+
 function sendMessage(message, file) {
   const trimmedMessage = message.trim();
   if (!trimmedMessage && !file) return;
 
-  if (replyTimer) window.clearTimeout(replyTimer);
   chatMessages.querySelector('[data-typing="true"]')?.remove();
 
   const imageUrl = file ? URL.createObjectURL(file) : null;
@@ -234,25 +249,20 @@ function sendMessage(message, file) {
   );
 
   const typingRow = showTypingIndicator(
-    file ? "Foto diterima, menyiapkan respons demo..." : "Menyiapkan respons demo...",
+    file ? "Foto diterima, sedang dianalisis..." : "EcoSort sedang berpikir...",
   );
   sendButton.disabled = true;
   scrollToLatest();
 
-  replyTimer = window.setTimeout(() => {
-    typingRow.remove();
-    if (file) {
-      appendAssistantAnswer({
-        answer:
-          "Foto berhasil ditampilkan di demo. Analisis gambar dan rekomendasi pemilahan akan aktif setelah backend AI terhubung.",
-      });
-    } else {
-      appendAssistantAnswer(getDemoAnswer(trimmedMessage));
-    }
-    sendButton.disabled = false;
-    scrollToLatest();
-    chatInput.focus();
-  }, 650);
+  askBackend(trimmedMessage, file)
+    .then((answer) => appendAssistantAnswer(answer))
+    .catch((error) => appendAssistantAnswer({ answer: error.message }))
+    .finally(() => {
+      typingRow.remove();
+      sendButton.disabled = false;
+      scrollToLatest();
+      chatInput.focus();
+    });
 }
 
 document.querySelector("#camera-button").addEventListener("click", () => cameraInput.click());
