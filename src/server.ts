@@ -4,7 +4,7 @@ import { classify, requireApiKey } from "./ecosort";
 requireApiKey();
 
 const PORT = Number(process.env.PORT ?? 3000);
-const PUBLIC_DIR = join(import.meta.dir, "..", "ecosort-ai", "public");
+const PUBLIC_DIR = join(import.meta.dir, "..", "public");
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024; 

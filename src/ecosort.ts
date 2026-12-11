@@ -11,6 +11,15 @@ export type EcoSortInput = {
 // SDK resmi Google: tidak perlu baseURL, cukup API key.
 const MODEL = process.env.LLM_MODEL ?? "gemini-3.8-flash";
 
+// Model cadangan, dicoba berurutan jika model utama sedang sibuk (error 503) atau kuotanya habis.
+// Isi lewat .env, pisahkan dengan koma: LLM_FALLBACK_MODELS=gemini-2.5-flash,gemini-2.5-flash-lite
+const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODELS ?? "gemini-2.5-flash")
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
+
+type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
+
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY ?? "" });
 
 // ===== BAGIAN "TRAINING": ubah aturan & contoh di sini, lalu jalankan `bun run eval` =====
@@ -81,8 +90,42 @@ function parseResult(raw: string): EcoSortResult {
   }
 }
 
+// Error sementara dari sisi Google: layak dicoba ulang atau pindah model
+const RETRYABLE_STATUS = [404, 429, 500, 503, 504];
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function generateWithFallback(parts: Part[]) {
+  const models = [MODEL, ...FALLBACK_MODELS.filter((name) => name !== MODEL)];
+  let lastError: unknown;
+
+  for (const model of models) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        return await ai.models.generateContent({
+          model,
+          contents: [{ role: "user", parts }],
+          config: {
+            systemInstruction: SYSTEM_PROMPT,
+            temperature: 0,
+            responseMimeType: "application/json", // paksa keluaran JSON
+          },
+        });
+      } catch (error) {
+        lastError = error;
+        const status = (error as { status?: number }).status;
+        // Error lain (mis. 400 permintaan tidak valid) tidak ada gunanya diulang
+        if (!status || !RETRYABLE_STATUS.includes(status)) throw error;
+        console.warn(`Model ${model} gagal (status ${status}), percobaan ${attempt}/2`);
+        if (attempt < 2) await sleep(1000);
+      }
+    }
+  }
+  throw lastError;
+}
+
 export async function classify(input: EcoSortInput): Promise<EcoSortResult> {
-  const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
+  const parts: Part[] = [];
 
   if (input.image) {
     parts.push({ inlineData: input.image });
@@ -90,17 +133,8 @@ export async function classify(input: EcoSortInput): Promise<EcoSortResult> {
     parts.push({ inlineData: await loadImage(input.imagePath) });
   }
   parts.push({ text: input.text?.trim() || "Tolong pilah sampah pada foto ini." });
-  console.log("parts:", parts.length, "| awal data gambar:", input.image?.data.slice(0, 8));
 
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: [{ role: "user", parts }],
-    config: {
-      systemInstruction: SYSTEM_PROMPT,
-      temperature: 0,
-      responseMimeType: "application/json", // paksa keluaran JSON
-    },
-  });
+  const response = await generateWithFallback(parts);
 
   return parseResult(response.text ?? "");
 }
