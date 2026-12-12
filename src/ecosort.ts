@@ -13,8 +13,7 @@ export type EcoSortInput = {
 const MODEL = process.env.LLM_MODEL ?? "gemini-3.5-flash-lite";
 
 // Model cadangan, dicoba berurutan jika model utama sedang sibuk (error 503) atau kuotanya habis.
-// Isi lewat .env, pisahkan dengan koma: LLM_FALLBACK_MODELS=gemini-3.5-flash-lite
-const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODELS ?? "gemini-3.5-flash-lite")
+const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODELS ?? "gemini-3.1-flash-lite, gemini-3.6-flash, gemini-3.8-flash")
   .split(",")
   .map((name) => name.trim())
   .filter(Boolean);
