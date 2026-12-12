@@ -6,3 +6,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+LLM_PRICE_INPUT=0.75
+LLM_PRICE_OUTPUT=3.75
+USD_TO_IDR=16000

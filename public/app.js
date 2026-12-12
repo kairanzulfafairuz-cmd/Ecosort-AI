@@ -15,6 +15,8 @@ const workspaceScreen = document.querySelector("#beranda");
 let attachedFile = null;
 let previewUrl = null;
 let replyTimer = null;
+const MAX_HISTORY = 6;
+let history = [];
 const messageImageUrls = new Set();
 
 const categoryLabels = {
@@ -219,6 +221,7 @@ function selectImage(file) {
 async function askBackend(message, file) {
   const formData = new FormData();
   formData.append("message", message);
+  formData.append("history", JSON.stringify(history.slice(-MAX_HISTORY)));
   if (file) formData.append("image", file);
 
   let response;
@@ -230,6 +233,17 @@ async function askBackend(message, file) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "Terjadi kesalahan. Coba lagi.");
   return data;
+}
+
+function rememberTurn(message, file, answer) {
+  const userText = message
+    ? file ? `${message} (dengan foto)` : message
+    : "(mengirim foto sampah)";
+  history.push(
+    { role: "user", text: userText },
+    { role: "assistant", text: answer.answer, category: answer.style || "unknown" },
+  );
+  history = history.slice(-MAX_HISTORY);
 }
 
 function sendMessage(message, file) {
@@ -255,7 +269,10 @@ function sendMessage(message, file) {
   scrollToLatest();
 
   askBackend(trimmedMessage, file)
-    .then((answer) => appendAssistantAnswer(answer))
+        .then((answer) => {
+      appendAssistantAnswer(answer);
+      rememberTurn(trimmedMessage, file, answer);
+    })
     .catch((error) => appendAssistantAnswer({ answer: error.message }))
     .finally(() => {
       typingRow.remove();
@@ -265,7 +282,9 @@ function sendMessage(message, file) {
     });
 }
 
-document.querySelector("#camera-button").addEventListener("click", () => cameraInput.click());
+document.querySelector("#camera-button").addEventListener("click", () =>
+  window.openCamera ? window.openCamera() : cameraInput.click(),
+);
 document.querySelector("#file-button").addEventListener("click", () => fileInput.click());
 document.querySelector("#inline-file-button").addEventListener("click", () => fileInput.click());
 
@@ -292,6 +311,7 @@ chatMessages.addEventListener("click", (event) => {
 document.querySelector("[data-clear-chat]").addEventListener("click", () => {
   if (replyTimer) window.clearTimeout(replyTimer);
   replyTimer = null;
+  history = [];
   sendButton.disabled = false;
   messageImageUrls.forEach((url) => URL.revokeObjectURL(url));
   messageImageUrls.clear();
@@ -316,3 +336,4 @@ dropZone.addEventListener("drop", (event) => {
   dropZone.classList.remove("is-dragging");
   selectImage(event.dataTransfer.files[0]);
 });
+
