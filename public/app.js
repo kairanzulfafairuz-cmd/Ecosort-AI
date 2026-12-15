@@ -201,9 +201,9 @@ function selectImage(file) {
     scrollToLatest();
     return;
   }
-  if (file.size > 10 * 1024 * 1024) {
+  if (file.size > 4 * 1024 * 1024) {
     appendAssistantAnswer({
-      answer: "Ukuran foto maksimal 10 MB. Silakan pilih gambar yang lebih kecil.",
+      answer: "Ukuran foto maksimal 4 MB. Silakan pilih gambar yang lebih kecil.",
     });
     scrollToLatest();
     return;
